@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.4.1">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Fast Lane Web Container Test" enabled="true">
+      <stringProp name="TestPlan.comments"></stringProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.tearDown_on_shutdown">true</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <stringProp name="TestPlan.user_define_classpath"></stringProp>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Thread Group" enabled="true">
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+          <intProp name="LoopController.loops">-1</intProp>
+        </elementProp>
+        <stringProp name="ThreadGroup.num_threads">8</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">5</stringProp>
+        <boolProp name="ThreadGroup.scheduler">false</boolProp>
+        <stringProp name="ThreadGroup.duration">60</stringProp>
+        <stringProp name="ThreadGroup.delay"></stringProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+      </ThreadGroup>
+      <hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="HTTP Request" enabled="false">
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">localhost</stringProp>
+          <stringProp name="HTTPSampler.port">8090</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp name="HTTPSampler.path">stateless</stringProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp name="HTTPSampler.response_timeout"></stringProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Fahrplan Request" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&lt;soapenv:Envelope xmlns:soapenv=&quot;http://schemas.xmlsoap.org/soap/envelope/&quot;&gt;&#xd;
+  &lt;soapenv:Header/&gt;&#xd;
+  &lt;soapenv:Body&gt;&#xd;
+    &lt;ns21:erstelleAngebote xmlns:ns22=&quot;http://nova.voev.ch/services/internal/leistungnotification&quot; xmlns:ns21=&quot;http://nova.voev.ch/services/v14/vertrieb&quot; xmlns:nova-leistungnotiz=&quot;http://nova.voev.ch/services/v14/leistungnotiz&quot; xmlns:ns19=&quot;http://nova.voev.ch/services/v14/vertrag&quot; xmlns:vertriebsbase=&quot;http://nova.voev.ch/services/v14/vertriebsbase&quot; xmlns:ns17=&quot;http://nova.voev.ch/services/internal&quot; xmlns:vs=&quot;http://nova.voev.ch/services/v14/vertrieb/vertriebsstammdaten&quot; xmlns:nova-protokoll=&quot;http://nova.voev.ch/services/v14/vertrieb/protokoll&quot; xmlns:nova-erneuerungsinfo=&quot;http://nova.voev.ch/services/v14/vertrieb/erneuerungsinfo&quot; xmlns:ns13=&quot;http://nova.voev.ch/services/v14/kuko&quot; xmlns:offlinemanagement=&quot;http://nova.voev.ch/services/v14/vertrieb/offlinemanagement&quot; xmlns:nova-monitoring=&quot;http://nova.voev.ch/services/internal/monitoring&quot; xmlns:nova-preisauskunft=&quot;http://nova.voev.ch/services/v14/preisauskunft&quot; xmlns:base=&quot;http://nova.voev.ch/services/v14/base&quot; xmlns:ns8=&quot;http://nova.voev.ch/services/v14/fachlichervertrag&quot; xmlns:inkasso=&quot;http://nova.voev.ch/services/v14/inkasso&quot; xmlns:nova-vertragskonto=&quot;http://nova.voev.ch/services/v14/vertragskonto&quot; xmlns:novasp-swisspass=&quot;http://nova.voev.ch/services/v14/swisspass&quot; xmlns:novakuko=&quot;http://nova.voev.ch/services/v14/kundeninteraktion&quot; xmlns:novagp=&quot;http://nova.voev.ch/services/v14/geschaeftspartner&quot; xmlns=&quot;http://nova.voev.ch/services/v14/vertrieb&quot; xmlns:novavt-vertrag=&quot;http://nova.voev.ch/services/v14/vertragbase&quot;&gt;&#xd;
+      &lt;ns21:angebotsRequest xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xsi:type=&quot;ns21:StreckenBasierterAngebotsRequest&quot; ns21:kundenSegmenteGruppieren=&quot;false&quot; ns21:fachlogLevel=&quot;OFF&quot;&gt;&#xd;
+        &lt;ns21:clientIdentifier base:leistungsVermittler=&quot;11&quot; base:kanalCode=&quot;41&quot; base:verkaufsStelle=&quot;16437&quot; base:vertriebsPunkt=&quot;16437&quot; base:verkaufsGeraeteId=&quot;236&quot;/&gt;&#xd;
+        &lt;ns21:correlationKontext&gt;&#xd;
+          &lt;base:correlationId&gt;2cfa64c9-4df6-4b04-b70c-8ad845521ecd&lt;/base:correlationId&gt;&#xd;
+        &lt;/ns21:correlationKontext&gt;&#xd;
+        &lt;ns21:traegerMedium&gt;E_TICKET&lt;/ns21:traegerMedium&gt;&#xd;
+        &lt;ns21:reisender ns21:externeReisendenReferenzId=&quot;1&quot;&gt;&#xd;
+          &lt;ns21:ohneTkid&gt;&#xd;
+            &lt;ns21:reisendenTyp&gt;PERSON&lt;/ns21:reisendenTyp&gt;&#xd;
+            &lt;ns21:alter&gt;30&lt;/ns21:alter&gt;&#xd;
+            &lt;ns21:ermaessigungsKarteCode&gt;KEINE_ERMAESSIGUNGSKARTE&lt;/ns21:ermaessigungsKarteCode&gt;&#xd;
+          &lt;/ns21:ohneTkid&gt;&#xd;
+        &lt;/ns21:reisender&gt;&#xd;
+        &lt;ns21:angebotsFilter xsi:type=&quot;vertriebsbase:TaxonomieFilter&quot;&gt;&#xd;
+          &lt;vertriebsbase:produktTaxonomie&gt;SBB Einzelbillette&lt;/vertriebsbase:produktTaxonomie&gt;&#xd;
+          &lt;vertriebsbase:taxonomieKlassePfad&gt;&#xd;
+            &lt;vertriebsbase:wildcard/&gt;&#xd;
+          &lt;/vertriebsbase:taxonomieKlassePfad&gt;&#xd;
+        &lt;/ns21:angebotsFilter&gt;&#xd;
+        &lt;ns21:hinFahrtVerbindung ns21:externeVerbindungsReferenzId=&quot;d7974947-db32-4270-a587-4cb6817832f4&quot;&gt;&#xd;
+          &lt;ns21:verbindungsSegment ns21:einstieg=&quot;8501689&quot; ns21:ausstieg=&quot;8501605&quot; ns21:verwaltungsCode=&quot;000093&quot; ns21:abfahrtsZeit=&quot;2020-05-04T13:37:00.000+02:00&quot; ns21:ankunftsZeit=&quot;2020-05-04T14:46:00.000+02:00&quot;&gt;&#xd;
+            &lt;ns21:verkehrsMittel ns21:gattungsCode=&quot;R&quot; ns21:verkehrsMittelNummer=&quot;246&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501688&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501687&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501686&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501685&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501684&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501683&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+          &lt;/ns21:verbindungsSegment&gt;&#xd;
+          &lt;ns21:verbindungsSegment ns21:einstieg=&quot;8501605&quot; ns21:ausstieg=&quot;8505165&quot; ns21:verwaltungsCode=&quot;000048&quot; ns21:abfahrtsZeit=&quot;2020-05-04T15:08:00.000+02:00&quot; ns21:ankunftsZeit=&quot;2020-05-04T17:20:00.000+02:00&quot;&gt;&#xd;
+            &lt;ns21:verkehrsMittel ns21:gattungsCode=&quot;R&quot; ns21:verkehrsMittelNummer=&quot;546&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501636&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8515296&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501677&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501676&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501675&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501674&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501673&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501729&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501672&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501671&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501670&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501669&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501668&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501667&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501666&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501665&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501664&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501663&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501662&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8501661&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;134&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8505163&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8505164&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+          &lt;/ns21:verbindungsSegment&gt;&#xd;
+          &lt;ns21:verbindungsSegment ns21:einstieg=&quot;8505165&quot; ns21:ausstieg=&quot;8509179&quot; ns21:verwaltungsCode=&quot;000048&quot; ns21:abfahrtsZeit=&quot;2020-05-04T17:28:00.000+02:00&quot; ns21:ankunftsZeit=&quot;2020-05-04T18:39:00.000+02:00&quot;&gt;&#xd;
+            &lt;ns21:verkehrsMittel ns21:gattungsCode=&quot;R&quot; ns21:verkehrsMittelNummer=&quot;856&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8505170&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;141&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8505172&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8505173&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8505174&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8505175&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8505176&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8505177&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8505178&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8505179&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8505180&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+          &lt;/ns21:verbindungsSegment&gt;&#xd;
+          &lt;ns21:verbindungsSegment ns21:einstieg=&quot;8509179&quot; ns21:ausstieg=&quot;8509183&quot; ns21:verwaltungsCode=&quot;000072&quot; ns21:abfahrtsZeit=&quot;2020-05-04T18:44:00.000+02:00&quot; ns21:ankunftsZeit=&quot;2020-05-04T19:49:00.000+02:00&quot;&gt;&#xd;
+            &lt;ns21:verkehrsMittel ns21:gattungsCode=&quot;RE&quot; ns21:verkehrsMittelNummer=&quot;1764&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8509178&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8509177&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8509176&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8509175&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8509174&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8509173&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8509171&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8509170&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8509169&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8509168&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8509167&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+          &lt;/ns21:verbindungsSegment&gt;&#xd;
+          &lt;ns21:verbindungsSegment ns21:einstieg=&quot;8509183&quot; ns21:ausstieg=&quot;8509253&quot; ns21:verwaltungsCode=&quot;000072&quot; ns21:abfahrtsZeit=&quot;2020-05-04T20:09:00.000+02:00&quot; ns21:ankunftsZeit=&quot;2020-05-04T22:00:00.000+02:00&quot;&gt;&#xd;
+            &lt;ns21:verkehrsMittel ns21:gattungsCode=&quot;IR&quot; ns21:verkehrsMittelNummer=&quot;1169&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8509189&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8509192&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8509193&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8509194&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8509195&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8509197&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8509198&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;181&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8509199&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8509250&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8509251&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+            &lt;ns21:zwischenHaltContext ns21:uicCode=&quot;8509252&quot; ns21:tripContext=&quot;PLANNED&quot;/&gt;&#xd;
+          &lt;/ns21:verbindungsSegment&gt;&#xd;
+        &lt;/ns21:hinFahrtVerbindung&gt;&#xd;
+      &lt;/ns21:angebotsRequest&gt;&#xd;
+    &lt;/ns21:erstelleAngebote&gt;&#xd;
+  &lt;/soapenv:Body&gt;&#xd;
+&lt;/soapenv:Envelope&gt;&#xd;
+</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">localhost</stringProp>
+          <stringProp name="HTTPSampler.port">8090</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp name="HTTPSampler.path">soap</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.implementation">HttpClient4</stringProp>
+          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp name="HTTPSampler.response_timeout"></stringProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+      </hashTree>
+      <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary Report" enabled="true">
+        <boolProp name="ResultCollector.error_logging">false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class="SampleSaveConfiguration">
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name="filename"></stringProp>
+      </ResultCollector>
+      <hashTree/>
+      <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true">
+        <boolProp name="ResultCollector.error_logging">true</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class="SampleSaveConfiguration">
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name="filename"></stringProp>
+      </ResultCollector>
+      <hashTree/>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

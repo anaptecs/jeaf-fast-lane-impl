@@ -1,0 +1,6 @@
+com.anaptecs.jeaf.fastlane.test.servlets.AsyncServlet
+com.anaptecs.jeaf.fastlane.test.servlets.BlockingServlet
+com.anaptecs.jeaf.fastlane.test.servlets.LazyServlet
+com.anaptecs.jeaf.fastlane.test.servlets.StandardServlet
+com.anaptecs.jeaf.fastlane.test.servlets.StatelessServlet
+com.anaptecs.jeaf.fastlane.test.servlets.TroubleServlet
