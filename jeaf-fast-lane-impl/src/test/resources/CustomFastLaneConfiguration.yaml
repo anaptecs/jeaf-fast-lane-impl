@@ -1,0 +1,31 @@
+contextPath: /api/*
+port: 8080
+minThreads: 13
+maxThreads: 27
+restPath: /rest/v1/*
+restEnabled: false
+webServletsEnabled: false
+
+
+managementInterfaceEnabled: false
+managementPath: /management/*
+managementPort: 8099
+minManagementThreads: 17
+maxManagementThreads: 18
+
+initialQueueSize: 47
+maxQueueSize: 4711
+queueGrowSize: 11
+inputBufferSize: 123456
+outputBufferSize: 987654
+sendServerVersion: true
+sendXPoweredBy: true
+gracefulShutdownEnabled: false
+gracefulShutdownTimeout: 10000
+httpIOIdleTimeout: 112233
+threadIdleTimeout: 366999
+stopServerOnError: false
+traceUncaughtErrors: false
+stopServerOnRuntimeException: true
+traceUncaughtRuntimeExceptions: false
+jmxEnabled: true

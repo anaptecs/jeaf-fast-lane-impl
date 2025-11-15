@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE Root PUBLIC "MessageData" "MessageData.dtd">
+<Root>
+    <ClassInfo author="JEAF Development Team" className="FastLaneMessages" description="Class contains constants for all messages of JEAF Fast Lane" package="com.anaptecs.jeaf.fastlane.impl" version="JEAF Release 1.5" />
+    <MessageFolder name="JEAF Fast Lane Messages">
+        <Message defaultText="Unable to start web container ''{0}'' due to an startup error of underlying Jetty Server. " description="Error code is used when starting of web container failed for some reason" messageID="7000" name="WEB_CONTAINER_START_FAILED" traceLevel="ERROR" type="ERROR" />
+        <Message defaultText="Stop web container ''{0}'' may have failed to an error of underlying Jetty Server. " description="Error code is used when stopping of web container failed for some reason." messageID="7001" name="WEB_CONTAINER_STOP_FAILED" traceLevel="ERROR" type="ERROR" />
+    </MessageFolder>
+</Root>

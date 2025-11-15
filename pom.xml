@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<!-- Parent POM contains all general settings for building and releasing of all JEAF projects. -->
+	<parent>
+		<groupId>com.anaptecs.jeaf</groupId>
+		<artifactId>jeaf-module-project-parent</artifactId>
+		<version>1.9.1-SNAPSHOT</version>
+	</parent>
+
+	<groupId>com.anaptecs.jeaf.fast-lane</groupId>
+	<artifactId>jeaf-fast-lane-impl-project</artifactId>
+	<version>1.8.1-SNAPSHOT</version>
+	<packaging>pom</packaging>
+	<name>JEAF Fast Lane Impl Project</name>
+	<description>JEAF Fast Lane is a bootstrapping project for JEAF services. Using JEAF Fast Lane it is possible to run JEAF Services inside an full featured http environment without having to care about http server and deployments there.</description>
+	<url>https://www.anaptecs.de/jeaf</url>
+
+	<scm>
+		<connection>scm:git:https://bitbucket.org/anaptecs/jeaf-fast-lane-impl.git</connection>
+		<developerConnection>scm:git:https://bitbucket.org/anaptecs/jeaf-fast-lane-impl.git</developerConnection>
+		<url>https://bitbucket.org/anaptecs/jeaf-fast-lane-impl.git</url>
+		<tag>HEAD</tag>
+	</scm>
+	
+	<distributionManagement>
+		<snapshotRepository>
+			<id>github</id>
+			<url>https://maven.pkg.github.com/anaptecs/jeaf-jersey-extensions-impl</url>
+		</snapshotRepository>
+	</distributionManagement>
+
+	<properties>
+		<jeaf.x-fun.impl.version>1.8.1-SNAPSHOT</jeaf.x-fun.impl.version>
+		<jeaf.tools.api.version>1.8.1-SNAPSHOT</jeaf.tools.api.version>
+		<jeaf.fastlane.api.version>1.8.1-SNAPSHOT</jeaf.fastlane.api.version>
+		<jeaf.json.impl.version>1.8.1-SNAPSHOT</jeaf.json.impl.version>
+		<jeaf.jersey.extensions.version>1.8.1-SNAPSHOT</jeaf.jersey.extensions.version>		
+		<jeaf.core.api.version>1.8.1-SNAPSHOT</jeaf.core.api.version>
+	</properties>
+
+	<modules>
+		<module>jeaf-fast-lane-impl</module>
+	</modules>
+
+</project>
